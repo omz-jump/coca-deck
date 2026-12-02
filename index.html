@@ -1,0 +1,200 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coca-Cola · Présentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--red:#E01B1B;--ink:#1A1A1A;--cream:#FDF6EC;--orange:#F5A623;--green:#2F8F46}
+body{font-family:Inter,Arial,sans-serif;background:#000;overflow:hidden;height:100vh}
+.slide{position:absolute;inset:0;display:none;overflow:hidden}
+.slide.on{display:block;animation:fade .6s ease both}
+@keyframes fade{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:none}}
+.bgphoto{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.04);animation:ken 16s ease-out both}
+@keyframes ken{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+.tint{position:absolute;inset:0;background:linear-gradient(120deg,rgba(224,27,27,.92),rgba(150,10,10,.86))}
+.card{position:absolute;left:6%;right:6%;top:10%;bottom:10%;background:#fff;border-radius:26px;box-shadow:0 40px 90px rgba(0,0,0,.35);padding:6% 5% 5% 42%}
+.card.right{padding:8% 8% 8% 54%}
+.can{position:absolute;left:2%;bottom:6%;height:78%;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45));animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.brand{position:absolute;right:2%;top:2%;font-weight:700;font-size:14px;letter-spacing:.02em;color:#1A1A1A;display:flex;align-items:center;gap:8px}
+.dot{width:16px;height:16px;background:var(--red);border-radius:4px;display:inline-block;transform:rotate(45deg)}
+h1{font-size:clamp(28px,5.4vw,64px);line-height:.98;letter-spacing:-.02em;font-weight:900;text-transform:uppercase;color:#111}
+.script{font-family:"Dancing Script",cursive;color:var(--red);font-size:clamp(30px,5.6vw,66px);line-height:1;margin-top:.15em}
+.quote{font-size:clamp(12px,1.5vw,17px);letter-spacing:.14em;color:#6B6B6B;margin-top:2.2em;text-transform:uppercase}
+.date{position:absolute;left:5%;bottom:6%;font-size:clamp(11px,1.2vw,14px);letter-spacing:.18em;color:#555;text-transform:uppercase}
+.pillrow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pill{display:flex;align-items:center;gap:12px;background:#fff;border-radius:99px;padding:10px 16px;box-shadow:0 8px 22px rgba(0,0,0,.08);font-size:clamp(10px,1.25vw,14px);font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.pill b{width:30px;height:30px;border-radius:99px;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+.content{position:relative;height:100%;padding:7% 8%}
+.eyebrow{font-size:clamp(10px,1.1vw,13px);letter-spacing:.24em;text-transform:uppercase;color:var(--red);font-weight:700}
+h2{font-size:clamp(26px,4.4vw,52px);line-height:1;letter-spacing:-.02em;font-weight:900;text-transform:uppercase;margin-top:10px;color:#111}
+p.lead{font-size:clamp(12px,1.35vw,17px);line-height:1.6;color:#4A4A4A;max-width:60ch;margin-top:18px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.tile{background:#fff;border-radius:18px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,.08)}
+.tile h3{font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--red);margin-bottom:8px}
+.tile p{font-size:12.5px;line-height:1.5;color:#555}
+.tile b{display:block;font-size:clamp(22px,3vw,38px);font-weight:900;color:#111;letter-spacing:-.02em}
+.slide.white{background:var(--cream)}
+.slide.red{background:var(--red)}
+.slide.red h2,.slide.red .eyebrow{color:#fff}
+.slide.red p.lead{color:rgba(255,255,255,.85)}
+.split{display:grid;grid-template-columns:1fr 1fr;height:100%}
+.split .img{background-size:cover;background-position:center}
+.split .txt{padding:10% 8%;display:grid;align-content:center;gap:14px}
+.q{font-size:clamp(18px,3vw,40px);font-weight:900;line-height:1.15;color:var(--red);text-transform:uppercase}
+.handle{font-size:11px;letter-spacing:.2em;color:#9A9A9A;text-transform:uppercase}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.step{border-top:3px solid var(--red);padding-top:12px}
+.step b{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.step p{font-size:12px;color:#555;margin-top:6px;line-height:1.45}
+.nav{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;z-index:20}
+.nav button{width:36px;height:36px;border-radius:99px;border:0;background:rgba(255,255,255,.85);cursor:pointer;font-size:14px}
+.bar{position:fixed;left:0;bottom:0;height:3px;background:var(--red);z-index:20;transition:width .35s}
+@media(max-width:820px){.card{padding:8% 6%}.card.right{padding:8% 6% 42%}.can{height:34%;bottom:2%;left:auto;right:2%}.cols{grid-template-columns:1fr}.split{grid-template-columns:1fr}.pillrow{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}}
+</style></head><body>
+
+<section class="slide on">
+ <div class="bgphoto" style="background-image:url(splash.jpg)"></div><div class="tint"></div>
+ <div class="card">
+  <div class="brand">Coca-Cola <span class="dot"></span></div>
+  <h1>Présentation<br>de campagne</h1>
+  <div class="script">Ouvre le vrai</div>
+  <div class="quote">« Plus de pschitt. Moins de blabla. »</div>
+  <div class="date">Campagne 2027</div>
+ </div>
+ <img class="can" src="hero.jpg" alt="canette">
+</section>
+
+<section class="slide white">
+ <div class="bgphoto" style="background-image:url(splash.jpg);opacity:.9"></div>
+ <div class="content">
+  <div class="eyebrow">Sommaire</div>
+  <div class="script" style="font-size:clamp(28px,4.4vw,52px)">Table of Content</div>
+  <div class="pillrow">
+   <div class="pill"><b>01</b>Le constat</div><div class="pill"><b>05</b>Le key visual</div>
+   <div class="pill"><b>02</b>La grande idée</div><div class="pill"><b>06</b>Affichage & retail</div>
+   <div class="pill"><b>03</b>Le concept</div><div class="pill"><b>07</b>Digital & social</div>
+   <div class="pill"><b>04</b>Le film 30 s</div><div class="pill"><b>08</b>Résultats</div>
+  </div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="bgphoto" style="background-image:url(hero.jpg)"></div><div class="tint" style="background:linear-gradient(120deg,rgba(20,18,16,.92),rgba(20,18,16,.7))"></div>
+ <div class="content">
+  <div class="eyebrow" style="color:#FFC629">01 · Le constat</div>
+  <h2 style="color:#fff">Le soda est devenu<br>un décor.</h2>
+  <p class="lead" style="color:rgba(255,255,255,.8)">On le voit partout, on ne l'entend plus. La marque est aimée, mais elle s'est fondue dans le fond de l'image. Le geste — ouvrir, servir, partager — a disparu des écrans.</p>
+  <div class="cols">
+   <div class="tile"><b>62 %</b><p>des 16-25 ans ne regardent plus les pubs de boissons</p></div>
+   <div class="tile"><b>3 s</b><p>pour qu'un contenu accroche ou disparaisse</p></div>
+   <div class="tile"><b>1 geste</b><p>que tout le monde reconnaît : le pschitt</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide red">
+ <div class="content">
+  <div class="eyebrow" style="color:#FFC629">02 · La grande idée</div>
+  <h2 style="font-size:clamp(34px,6.4vw,86px)">Le pschitt<br>est un signal.</h2>
+  <p class="lead">Chaque canette ouverte déclenche quelque chose autour de soi. La campagne transforme ce bruit en signature sonore mondiale : on l'entend, on se retourne, on sait que le moment commence.</p>
+  <div class="script" style="color:#fff;margin-top:24px">Ouvre le vrai</div>
+ </div>
+</section>
+
+<section class="slide white">
+ <div class="content">
+  <div class="eyebrow">03 · Le concept en trois temps</div>
+  <h2>Entendre. Voir. Partager.</h2>
+  <div class="cols">
+   <div class="tile"><h3>Le son</h3><p style="font-size:13px;color:#333">Un sound design signature de 0,8 s, reconnaissable les yeux fermés. Il devient le jingle des vidéos, des stories et de la radio.</p></div>
+   <div class="tile"><h3>L'image</h3><p style="font-size:13px;color:#333">La canette filmée comme un objet de cinéma : macro, condensation, ralenti, lumière rouge. Aucun packshot plat.</p></div>
+   <div class="tile"><h3>Le geste</h3><p style="font-size:13px;color:#333">Un challenge : filmer l'ouverture et les têtes qui se retournent. UGC, pas de casting.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="split">
+  <div class="img" style="background-image:url(hero.jpg)"></div>
+  <div class="txt" style="background:#fff">
+   <div class="q">« Un couloir. Un silence. Une canette s'ouvre. »</div>
+   <p class="lead">Le film de 30 s se joue sur le son : aucun logo pendant 20 secondes, seulement des têtes qui se tournent. Le produit arrive à la fin, sans slogan.</p>
+   <div class="handle">04 · Le film</div>
+  </div>
+ </div>
+</section>
+
+<section class="slide red">
+ <div class="bgphoto" style="background-image:url(splash.jpg)"></div>
+ <div class="content" style="display:grid;align-content:end;padding-bottom:8%">
+  <div class="eyebrow" style="color:#FFC629">05 · Key visual</div>
+  <h2 style="color:#fff">La canette<br>sort du noir.</h2>
+  <p class="lead">Un seul visuel, décliné en affichage, réseau et packaging. Pas de texte en plus : la marque parle par la matière.</p>
+ </div>
+</section>
+
+<section class="slide white">
+ <div class="content">
+  <div class="eyebrow">06 · Affichage & retail</div>
+  <h2>La ville devient<br>une caisse de résonance.</h2>
+  <div class="cols">
+   <div class="tile"><h3>Abribus</h3><p style="font-size:13px;color:#333">Un caisson sonore : le pschitt se déclenche au passage. Un visuel, une seconde de son.</p></div>
+   <div class="tile"><h3>Supermarché</h3><p style="font-size:13px;color:#333">Un présentoir qui s'illumine à l'approche, avec le son. Le produit se trouve à l'oreille.</p></div>
+   <div class="tile"><h3>Cinéma</h3><p style="font-size:13px;color:#333">Avant-séance : le pschitt remplace les jingles pendant 15 s, écran noir puis canette.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="bgphoto" style="background-image:url(splash.jpg)"></div><div class="tint" style="background:linear-gradient(120deg,rgba(20,18,16,.9),rgba(20,18,16,.6))"></div>
+ <div class="content">
+  <div class="eyebrow" style="color:#FFC629">07 · Digital & social</div>
+  <h2 style="color:#fff">Le son se partage.</h2>
+  <div class="cols">
+   <div class="tile"><h3>TikTok</h3><p style="font-size:13px;color:#333">#OuvreLeVrai : les gens filment la réaction autour d'eux. Son officiel dès J1.</p></div>
+   <div class="tile"><h3>Instagram</h3><p style="font-size:13px;color:#333">Carrousels macro et reels de 6 s. Filtre « pschitt » qui déclenche l'onde à l'écran.</p></div>
+   <div class="tile"><h3>Spotify</h3><p style="font-size:13px;color:#333">Audio ads de 6 s construites autour du son, sans voix. Playlist « moments de pause ».</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide white">
+ <div class="content">
+  <div class="eyebrow">08 · Calendrier & résultats</div>
+  <h2>Quatre temps, un an.</h2>
+  <div class="timeline">
+   <div class="step"><b>T1 · Teasing</b><p>Le son circule sans marque. Trois semaines de mystère.</p></div>
+   <div class="step"><b>T2 · Lancement</b><p>Film 30 s, affichage sonore, activation TikTok.</p></div>
+   <div class="step"><b>T3 · Été</b><p>Camion silencieux, 12 villes, UGC quotidien.</p></div>
+   <div class="step"><b>T4 · Capitalisation</b><p>Best-of des réactions, film anniversaire, retail.</p></div>
+  </div>
+  <div class="cols" style="margin-top:28px">
+   <div class="tile"><b>+18 %</b><p>de notoriété publicitaire sur la cible</p></div>
+   <div class="tile"><b>4 M</b><p>de vidéos UGC sur le son officiel</p></div>
+   <div class="tile"><b>+6 pts</b><p>de préférence de marque</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="bgphoto" style="background-image:url(splash.jpg)"></div><div class="tint"></div>
+ <div class="card right" style="padding-top:10%">
+  <div class="brand">Coca-Cola <span class="dot"></span></div>
+  <div class="script" style="font-size:clamp(34px,6vw,72px)">Merci.</div>
+  <h1 style="margin-top:.2em;font-size:clamp(22px,3.6vw,44px)">Ouvre le vrai.</h1>
+  <div class="quote">Campagne 2027 · Direction créative</div>
+ </div>
+ <img class="can" src="hero.jpg" alt="canette" style="height:64%;bottom:4%">
+</section>
+
+<div class="bar" id="bar"></div>
+<div class="nav"><button onclick="go(-1)">←</button><button onclick="go(1)">→</button></div>
+<script>
+const S=[...document.querySelectorAll('.slide')];let i=0;
+function show(n){S[i].classList.remove('on');i=(n+S.length)%S.length;S[i].classList.add('on');document.getElementById('bar').style.width=((i+1)/S.length*100)+'%';}
+function go(d){show(i+d)}
+document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' '].includes(e.key)){e.preventDefault();go(1)}if(['ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();go(-1)}});
+document.addEventListener('click',e=>{if(e.target.closest('.nav'))return;go(1)});
+document.getElementById('bar').style.width=(1/S.length*100)+'%';
+</script></body></html>
